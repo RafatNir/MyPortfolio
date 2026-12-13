@@ -34,12 +34,14 @@ describe("Portfolio App", () => {
     window.history.pushState({}, "", "/contact");
     const { container } = render(<App />);
     expect(await screen.findByRole("main")).toBeInTheDocument();
+    // Contact is lazy-loaded, so wait for its form to appear
+    expect(await screen.findByLabelText("First name")).toBeInTheDocument();
     expect(container.querySelector("form")).not.toBeNull();
   });
-});
 
   it("renders the portfolio navigation", () => {
     render(<App />);
     expect(screen.getByRole("navigation", { name: /main navigation/i })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /about/i })[0]).toBeInTheDocument();
   });
+});
