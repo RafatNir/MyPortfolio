@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3000";
+
 // Contact: shows my contact details and a form that captures the visitor's
 // information, then redirects to the Home page on submit
 export default function Contact() {
@@ -15,43 +17,43 @@ export default function Contact() {
     message: "",
   });
 
+  const [error, setError] = useState("");
+
   // Updates the matching field as the user types (matched by each input's name)
   function handleChange(event) {
     const { name, value } = event.target;
     setFormData((previous) => ({ ...previous, [name]: value }));
   }
 
-  // Captures the submitted data, then redirects the user to the Home page
+  // Sends the form data to the API, then redirects the user to the Home page
   async function handleSubmit(event) {
-  event.preventDefault();
+    event.preventDefault();
+    setError("");
 
-  try {
-    const response = await fetch(
-  "https://myportfolio-kbj4.onrender.com/api/contacts",
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      firstname: formData.firstName,
-      lastname: formData.lastName,
-      email: formData.email,
-    }),
+    try {
+      const response = await fetch(`${API_URL}/api/contacts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstname: formData.firstName,
+          lastname: formData.lastName,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server responded with ${response.status}`);
+      }
+
+      await response.json();
+      navigate("/");
+    } catch (err) {
+      console.error("Error saving contact:", err);
+      setError("Sorry, your message could not be sent. Please try again.");
+    }
   }
-);
-
-console.log("Status:", response.status);
-    
-const data = await response.json();
-
-    console.log("Saved:", data);
-
-    navigate("/");
-  } catch (error) {
-    console.error("Error saving contact:", error);
-  }
-}
 
   return (
     <section className="page-shell contact-grid">
@@ -89,6 +91,8 @@ const data = await response.json();
 
         <label htmlFor="message">Message</label>
         <textarea id="message" name="message" value={formData.message} onChange={handleChange} required />
+
+        {error && <p role="alert">{error}</p>}
 
         <button className="button" type="submit">
           Send message

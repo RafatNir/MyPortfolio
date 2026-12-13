@@ -21,10 +21,14 @@ export default function Home() {
         </p>
       </div>
       <img
-        className="hero-portrait"
-        src="/assets/headshot.jpg"
-        alt="Portrait of Rafat Islam"
-      />
+          className="hero-portrait"
+          src="/assets/headshot.jpg"
+          alt="Portrait of Rafat Islam"
+          width="480"
+          height="480"
+          fetchPriority="high"
+          decoding="async"
+        />
     </section>
   );
 }
