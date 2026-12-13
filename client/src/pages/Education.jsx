@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3000";
+
 export default function Education() {
   const [qualifications, setQualifications] = useState([]);
 
   useEffect(() => {
-   fetch("https://myportfolio-kbj4.onrender.com/api/qualifications")
+   fetch(`${API_URL}/api/qualifications`)
       .then((res) => res.json())
       .then((data) => setQualifications(data))
       .catch((err) => console.error(err));
