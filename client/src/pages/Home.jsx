@@ -19,6 +19,10 @@ export default function Home() {
           My mission is to make technology easier to understand and more
           useful for the people who rely on it.
         </p>
+        <p>
+          I care about accessibility, responsive design, and building tools that feel calm to use. 
+          Outside of coursework, I keep sharpening my skills through small web projects and automation experiments.
+        </p>
       </div>
       <img
           className="hero-portrait"
