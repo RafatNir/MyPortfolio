@@ -15,14 +15,16 @@ export default function Home() {
           <Link className="button" to="/about">Meet me</Link>
           <Link className="button secondary" to="/projects">View projects</Link>
         </div>
-        <p className="hero-note">
-          My mission is to make technology easier to understand and more
-          useful for the people who rely on it.
-        </p>
-        <p>
-          I care about accessibility, responsive design, and building tools that feel calm to use. 
-          Outside of coursework, I keep sharpening my skills through small web projects and automation experiments.
-        </p>
+        <div className="hero-note">
+          <p>
+            My mission is to make technology easier to understand and more
+            useful for the people who rely on it.
+          </p>
+          <p>
+            I care about accessibility, responsive design, and building tools that feel calm to use. 
+            Outside of coursework, I keep sharpening my skills through small web projects and automation experiments.
+          </p>
+        </div>
       </div>
       <img
           className="hero-portrait"
